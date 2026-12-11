@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cultural Gallery | Heritage Vault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="cultural.css">
+</head>
+
+<body id="top">
+
+    <div class="kente-strip"></div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="site-header">
+        <div class="container nav-bar">
+
+            <a href="../index.html" class="brand-logo">
+                <span class="brand-logo__mark">◇</span>
+
+                <span class="brand-logo__text">
+                    <span class="brand-logo__name">HERITAGE VAULT</span>
+                    <span class="brand-logo__tag">
+                        Preserving Our Stories & Culture
+                    </span>
+                </span>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+            <label for="nav-toggle" class="nav-hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../stories.html" class="nav-link">Stories</a></li>
+                    <li><a href="../languages.html" class="nav-link">Languages & Proverbs</a></li>
+                    <li><a href="../code.html" class="nav-link">Music & Dance</a></li>
+                    <li><a href="index.html" class="nav-link nav-link--active">Cultural Gallery</a></li>
+                    <li><a href="../about.html" class="nav-link">About Us</a></li>
+                </ul>
+
+                <a href="../about.html#contribute" class="btn btn--primary btn--sm">
+                    Contribute Your Story
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-banner pattern-bg">
+            <div class="container page-banner__inner">
+
+                <span class="eyebrow">Visual Archive</span>
+
+                <h1 class="page-banner__title">
+                    A Visual Journey Through Our Heritage.
+                </h1>
+
+                <p class="page-banner__desc">
+                    Explore photographs capturing African traditional
+                    clothing, architecture, ceremonies, crafts,
+                    food and everyday community life.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- GALLERY SECTION -->
+        <section class="section">
+            <div class="container">
+
+                <div class="section-header">
+                    <h2 class="section-title">Explore Our Cultural Gallery</h2>
+
+                    <p class="section-subtitle">
+                        Discover the beauty and diversity of African heritage.
+                    </p>
+                </div>
+
+
+                <!-- CATEGORY FILTERS -->
+                <div class="filter-toolbar">
+
+                    <div class="filter-pills">
+
+                        <button class="filter-pill filter-pill--active" data-filter="all" aria-pressed="true">
+                            All Photographs
+                        </button>
+
+                        <button class="filter-pill" data-filter="clothing" aria-pressed="false">
+                            Traditional Clothing
+                        </button>
+
+                        <button class="filter-pill" data-filter="architecture" aria-pressed="false">
+                            Architecture
+                        </button>
+
+                        <button class="filter-pill" data-filter="ceremonies" aria-pressed="false">
+                            Ceremonies
+                        </button>
+
+                        <button class="filter-pill" data-filter="crafts" aria-pressed="false">
+                            Art & Crafts
+                        </button>
+
+                        <button class="filter-pill" data-filter="cuisine" aria-pressed="false">
+                            Food & Cuisine
+                        </button>
+
+                        <button class="filter-pill" data-filter="historical" aria-pressed="false">
+                            Historical
+                        </button>
+
+                        <button class="filter-pill" data-filter="daily-life" aria-pressed="false">
+                            Daily Life
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- GALLERY PHOTOGRAPHS -->
+                <div id="masonry-archive" class="masonry-grid">
+
+
+                    <!-- 1. NDEBELE HOUSE -->
+                    <figure class="gallery-item gallery-item--tall" data-category="architecture">
+
+                        <img src="https://kulturologia.ru/files/u12645/ndebele-house-painting-3.jpg"
+                            alt="Traditional painted Ndebele house in South Africa" loading="lazy">
+
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                Ndebele • South Africa
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Geometric Homestead Facades
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                Beautiful geometric patterns painted on traditional homes.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+
+                    <!-- 2. MAASAI BEADWORK -->
+                    <figure class="gallery-item" data-category="clothing">
+
+                        <img src="https://lightroom.adobe.com/v2c/spaces/3cc924bcce4a4027b9fbffd1ed6e7b74/assets/844117ae485036b82e5e6fca1dbe7068/revisions/68ed2f380e654a0d8a7df215cc25e488/renditions/7fb647c117fea78f11f64b6b4395df62"
+                            alt="Maasai woman wearing traditional beaded jewellery" loading="lazy">
+
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                Maasai • Kenya & Tanzania
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Ceremonial Beadwork Collar
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                Traditional beadwork showing artistic skill and identity.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+
+                    <!-- 3. HARVEST CEREMONY -->
+                    <figure class="gallery-item gallery-item--tall" data-category="ceremonies">
+
+                    <img src="https://assets.anantara.com/image/upload/q_auto%2Cf_auto/media/minor/anantara/images/blog/2025-blog-content/local-harvest/4.jpg"
+                        alt="Asogli Yam Festival harvest procession" loading="lazy">
+
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                Ghana • Asogli
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Harvest Blessing Procession
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                A traditional celebration of harvest and community.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+
+                    <!-- 4. ETHIOPIAN FOOD -->
+                    <figure class="gallery-item" data-category="cuisine">
+
+                        <img src="https://raya-elegance.com/static/media/ethiopian-feast.0d8fab86f317898e23ee.png"
+                            alt="Traditional Ethiopian injera meal in a woven basket" loading="lazy">
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                Ethiopia & Eritrea
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Injera & Mesob Hospitality
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                Traditional communal dining served in a woven basket.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+
+                    <!-- 5. TRADITIONAL POTTERY -->
+                    <figure class="gallery-item" data-category="crafts">
+
+                        <img src="https://3.bp.blogspot.com/-Xe2vgMHqM4w/WLHuJ2PfztI/AAAAAAAALac/WgSzBLDpI1AzqJPItM1MCKKhhlY4hulQgCLcB/s1600/FIGURA%2B2.jpg"
+                            alt="African artisan making traditional clay pottery" loading="lazy">
+
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                Ashanti • Ghana
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Courtyard Terracotta Pottery
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                Traditional handmade clay vessels.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+
+                    <!-- 6. TIMBUKTU ARCHITECTURE -->
+                    <figure class="gallery-item" data-category="historical">
+
+                        <img src="https://earthlymission.com/wp-content/uploads/2023/10/sankore-madrasa-oldest-university-sub-saharan-africa-timbuktu-mali-6.jpg"
+                            alt="Historic Sankore Madrasa earthen architecture in Timbuktu" loading="lazy">
+
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                Timbuktu • Mali
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Sahelian Earthen Libraries
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                Historic centres of learning and scholarship.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+
+                    <!-- 7. STORYTELLING -->
+                    <figure class="gallery-item gallery-item--wide" data-category="daily-life">
+
+                        <img src="https://media.licdn.com/dms/image/v2/D4E12AQEKmLKysEhXGg/article-cover_image-shrink_720_1280/B4EZ6eE75dJMAQ-/0/1780768556509?e=2147483647&t=rYVt_bNhFhp7lY2buErr92WvYYX8DmD-ww60dHxDPlU&v=beta"
+                            alt="Children gathered to listen to traditional stories" loading="lazy">
+
+                        <figcaption class="gallery-item__caption">
+
+                            <span class="gallery-item__origin">
+                                African Community Life
+                            </span>
+
+                            <h3 class="gallery-item__title">
+                                Afternoon Courtyard Storytelling
+                            </h3>
+
+                            <p class="gallery-item__desc">
+                                Children learning stories and traditions from elders.
+                            </p>
+
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ADINKRA FEATURE -->
+        <section class="section section--alt">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="eyebrow">Photograph in Focus</span>
+
+                    <h2 class="section-title">
+                        Historical & Cultural Context
+                    </h2>
+
+                </div>
+
+
+                <article class="editorial-split">
+
+                    <div class="editorial-split__media">
+
+                        <img src="https://images.squarespace-cdn.com/content/v1/5bb8e28ada50d330b2601fa2/1551802086029-LE59MNV45CD3HP91AZFC/adinkra-printing-boakye-family-workshop-ntonso.jpg"
+                            alt="Artisan printing traditional Adinkra symbols on cloth" loading="lazy">
+
+                    </div>
+
+
+                    <div class="editorial-split__body">
+
+                        <span class="eyebrow">
+                            Art & Crafts • Ghana
+                        </span>
+
+                        <h2>
+                            Adinkra Stamps & Handwoven Kente
+                        </h2>
+
+                        <p>
+                            Adinkra printing is a traditional Ghanaian
+                            craft. Artisans use carved stamps to print
+                            meaningful symbols onto cloth.
+                        </p>
+
+                        <p>
+                            These symbols communicate ideas, proverbs
+                            and lessons passed from one generation
+                            to another.
+                        </p>
+
+                        <a href="../about.html#contribute" class="btn btn--primary">
+                            Upload Family Photographs
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        HERITAGE VAULT
+                    </h3>
+
+                    <p class="footer-desc">
+                        A digital cultural archive preserving African
+                        stories, languages, music and traditions
+                        for future generations.
+                    </p>
+
+                    <p class="footer-motto">
+                        Preserving Yesterday. Celebrating Today.
+                        Inspiring Tomorrow.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h3 class="footer-heading">Quick Links</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../stories.html">Stories</a></li>
+                        <li><a href="../languages.html">Languages</a></li>
+                        <li><a href="../about.html">About Us</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h3 class="footer-heading">Explore</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="../code.html">Music & Dance</a></li>
+                        <li><a href="index.html">Cultural Gallery</a></li>
+                        <li><a href="../about.html#contribute">Contribute</a></li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Heritage Vault.
+                    Preserving our identity and culture.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- GALLERY FILTER SCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
