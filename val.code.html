@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music & Dance | Heritage Vault</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --brown: #38251C;
+      --orange: #B65D35;
+      --gold: #D6A64F;
+      --cream: #F8F3E9;
+      --white: #FFFDF9;
+      --text: #24211E;
+      --muted: #5E4B41;
+      --sage: #78866B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .kente-strip {
+      height: 6px;
+      background: repeating-linear-gradient(90deg,
+          var(--brown) 0 24px,
+          var(--gold) 24px 36px,
+          var(--orange) 36px 60px,
+          var(--sage) 60px 72px);
+    }
+
+    /* NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 243, 233, .97);
+      border-bottom: 1px solid #ddd2c1;
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--brown);
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--brown);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      font-size: 23px;
+    }
+
+    .logo strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+    }
+
+    .logo small {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links .active {
+      color: var(--orange);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .menu-button {
+      display: none;
+      font-size: 27px;
+      cursor: pointer;
+      color: var(--brown);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 6px;
+      background: var(--orange);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+    }
+
+    .btn:hover {
+      background: var(--brown);
+    }
+
+    /* PAGE BANNER */
+    .banner {
+      background: var(--brown);
+      color: var(--cream);
+      padding: 75px 0;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 55px);
+      margin: 15px 0;
+      line-height: 1.15;
+    }
+
+    .banner p {
+      max-width: 680px;
+      color: #eee3d5;
+    }
+
+    /* MAIN SECTIONS */
+    section.content-section {
+      padding: 65px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--brown);
+      font-size: 32px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* SEARCH AND FILTERS */
+    .toolbar {
+      margin-bottom: 30px;
+    }
+
+    .search {
+      width: 100%;
+      max-width: 550px;
+      padding: 13px 15px;
+      border: 1px solid #cdbda9;
+      border-radius: 6px;
+      background: var(--white);
+      margin-bottom: 18px;
+      outline-color: var(--gold);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 9px 17px;
+      border: 1px solid #cdbda9;
+      border-radius: 30px;
+      background: var(--white);
+      color: var(--brown);
+      font-size: 13px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--brown);
+      color: white;
+      border-color: var(--brown);
+    }
+
+    /* MEDIA CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid #e1d6c8;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, .05);
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .10);
+    }
+
+    .card-image {
+      height: 225px;
+      position: relative;
+      overflow: hidden;
+      background: #ddd0bd;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.05);
+    }
+
+    .category {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      background: var(--brown);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: rgba(214, 166, 79, .95);
+      color: var(--brown);
+      font-size: 23px;
+      display: grid;
+      place-items: center;
+      transition: .2s;
+    }
+
+    .play-button:hover {
+      background: white;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .card-meta {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card h3 {
+      color: var(--brown);
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      margin: 9px 0;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-footer {
+      border-top: 1px solid #e5dbcf;
+      margin-top: 18px;
+      padding-top: 14px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-footer button {
+      background: var(--brown);
+      color: var(--gold);
+      border: 0;
+      border-radius: 5px;
+      padding: 8px 12px;
+    }
+
+    .card-footer button:hover {
+      background: var(--orange);
+      color: white;
+    }
+
+    .no-results {
+      display: none;
+      padding: 25px;
+      color: var(--muted);
+    }
+
+    /* INSTRUMENTS */
+    .alt-section {
+      background: #EFE6D5;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .07);
+    }
+
+    .feature img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      object-fit: cover;
+    }
+
+    .feature-text {
+      padding: 35px;
+      align-self: center;
+    }
+
+    .feature-text h3 {
+      color: var(--brown);
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
+      margin: 10px 0;
+    }
+
+    .feature-text p {
+      color: var(--muted);
+    }
+
+    /* VIDEO POPUP */
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, .88);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .video-modal.show {
+      display: flex;
+    }
+
+    .video-box {
+      width: 100%;
+      max-width: 850px;
+      position: relative;
+      background: black;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: 0;
+    }
+
+    .close-video {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      z-index: 2;
+      border: 0;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      background: var(--gold);
+      color: var(--brown);
+      font-size: 23px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      color: var(--cream);
+      padding: 55px 0 20px;
+      border-top: 5px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 35px;
+    }
+
+    footer h3 {
+      color: var(--gold);
+      margin-bottom: 13px;
+      font-size: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #e6dace;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin: 8px 0;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      border-top: 1px solid #6a5144;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #cbbcaf;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media(max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        padding: 22px;
+        background: var(--cream);
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 2px solid var(--gold);
+      }
+
+      .menu-toggle:checked~nav .nav-links {
+        display: flex;
+      }
+    }
+
+    @media(max-width: 600px) {
+
+      .grid,
+      .feature,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature img {
+        min-height: 220px;
+      }
+
+      .banner {
+        padding: 50px 0;
+      }
+
+      section.content-section {
+        padding: 45px 0;
+      }
+
+      .card-image {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="kente-strip"></div>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <span class="logo-mark">◇</span>
+        <span>
+          <strong>HERITAGE VAULT</strong>
+          <small>Preserving Our Stories & Culture</small>
+        </span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-button">☰</label>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="languages.html">Languages & Proverbs</a></li>
+          <li><a href="vallery.html" class="active" aria-current="page">Music & Dance</a></li>
+          <li><a href="cultural.html">Cultural Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="banner">
+      <div class="container">
+        <span class="eyebrow">Multimedia Cultural Archive</span>
+        <h1>Feel the Rhythm of Our Heritage.</h1>
+        <p>
+          Explore African traditional music, cultural dances,
+          folk songs and instruments that preserve our history
+          and connect generations.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Explore Music & Dance</h2>
+          <p>Discover the sounds and movements of African culture.</p>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchInput" class="search" placeholder="Search music, dance or instruments..."
+            aria-label="Search archive">
+
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Recordings</button>
+            <button class="filter-btn" data-filter="music">Traditional Music</button>
+            <button class="filter-btn" data-filter="dance">Cultural Dance</button>
+            <button class="filter-btn" data-filter="folk">Folk Songs</button>
+            <button class="filter-btn" data-filter="instrument">Instruments</button>
+          </div>
+        </div>
+
+        <div class="grid" id="mediaGrid">
+
+          <article class="card" data-category="music">
+            <div class="card-image">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrCST2I36UpHjTxKb7lGyS7ZNijK3-FpUgDEaxxXKjO0tK4wwqdrrNEb9Rt7caA311RRiLLxM4tqiBPRZalR2LNqLgzik7tPHFh2W603Ts0foCXqfFVlVgaqTgnzNDpJnS-atPwWmMxDY48x-SiHVH1Ehdsj66XUGZkNg-P1ZiyBOM3PaviPJxz2OVfL6J020YMbi8bWkL5G7mL8CtBqoX2AdAFJyNr_cRUZIit7plTALl4"
+                alt="Traditional Kora instrument">
+              <span class="category">Traditional Music</span>
+              <button class="play-button" data-video="L-qREm8y7RY" aria-label="Play Kora music">▶</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81" alt="Traditional African musician">
+            <div class="card-body">
+              <span class="card-meta">Mandinka • Gambia & Senegal</span>
+              <h3>Kora Praises of Sundiata</h3>
+              <p>A 21-string harp played by griots to preserve history, praise leaders and share stories.</p>
+              <div class="card-footer">
+                <span>Audio Recording</span>
+                <button data-video="L-qREm8y7RY">Play Music ▶</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="dance">
+            <div class="card-image">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrDnbsbbbqcBEPh3ouVkn8UK-Lb6RlaEgLuablOGy5PuIgEswY1RocF80L5dKhpzXu2lkfQ8usGhZbl0CHAQLcJUQogXDkLS-6p63bCJmAPKyMul88XMBTc0t28dD6Wzvn4pmly1rFK4sFnntoTaP_EudnPWpTYOzfnKq4z74I0vB-5qHjX5MErikqO-KAy2IBFVfoLHSNgx4xU7IfapVlCkFciJvQhGuWsjAzqcrFtbWkkw4d7fM4_vDQ"
+                alt="Traditional Zulu dancers">
+              <span class="category">Cultural Dance</span>
+              <button class="play-button" data-video="GJOTwMfpypQ" aria-label="Play Indlamu dance">▶</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e" alt="Traditional dancers">
+            <div class="card-body">
+              <span class="card-meta">Zulu • South Africa</span>
+              <h3>Indlamu Harvest Celebration</h3>
+              <p>A traditional Zulu dance known for energetic movements and synchronized high steps.</p>
+              <div class="card-footer">
+                <span>Dance Video</span>
+                <button data-video="GJOTwMfpypQ">Watch Dance ▶</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="folk">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81" alt="African folk music">
+            <div class="card-image">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAvEMCKN5KX0jwWPbQFd5pQU2ZPjlVt09Mv4CEMNQ1TpwenY4BbGWThXu-RCMFvA8oNYq9av0WBN-HFcGMp_byzMKkpC-K7sGGcMb4JmDGhaItILlX1-Nf6aK82raLE7RKF-r8yx7UjAFB0l_YiROHMShlJQGWNhuh36lJQrbYCBBeIWVuctADIPm4u8vWM2UnjBEGC38oJDTicupVA3EK2_IO1FvSPRmzVPfNSDadD4VlFrHZQOpviFw"
+                alt="Kenyan traditional storyteller">
+              <span class="category">Folk Songs</span>
+              <button class="play-button" data-video="rmo8UVaKVPg" aria-label="Play Luo folk song">▶</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7" alt="Djembe drum">
+            <div class="card-body">
+              <span class="card-meta">Luo • Kenya</span>
+              <h3>Luo Traditional Folk Song</h3>
+              <p>Traditional Luo songs help preserve community history, values and cultural identity.</p>
+              <div class="card-footer">
+                <span>Music Archive</span>
+                <button data-video="rmo8UVaKVPg">Play Song ▶</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="no-results" id="noResults">No matching recordings found. Try another search.</p>
+
+      </div>
+    </section>
+
+    <section class="content-section alt-section" id="instruments">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Craftsmanship & Sound</span>
+          <h2>Traditional African Instruments</h2>
+          <p>Discover instruments that give African music its unique sound.</p>
+        </div>
+
+        <article class="feature">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ALJJyrAQe8z7tNWnEUwMtuaRhPClS8wb_fftwcpHSGjnRFDzQ1KcJRMP2dfHYt02LjNAOcnjziA8QYfCgSsmg4moguwkn2QeoxbYXZo1iktSR-npH2L3DUTT-sebZjpRw4fZ8_xEGHivl5cdlFfXNNYoakXVyj1x03n2IIxNsPfnioYWLqz1lHF2LKcqYqPDrB0JnRdqLpp7JLwE25jNGSpoN0sTV23NJbygVQind0olZfNKMCvorrE"
+            alt="Luo Nyatiti lyre">
+          <div class="feature-text">
+            <span class="eyebrow">East African Instrument</span>
+            <h3>The Nyatiti Lyre</h3>
+            <p>
+              The Nyatiti is an eight-stringed traditional lyre
+              played by the Luo community of Kenya. It accompanies
+              songs, storytelling and cultural performances.
+            </p>
+          </div>
+        </article>
+
+        <div class="grid">
+
+          <article class="card" data-category="instrument">
+            <div class="card-image">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrBf-Xn0zyG42LngcvdTnK3HR60icuYiGwgZ4bka6rzmqD2N0_-BJdrIdSmhc39yo4OtmadhHEvP7GxiMqSE2eH0dX76djuLXniQu8iiDkRDc1qe7rwLAwm2DUfWithEqaxcLQZWa61f3v6BkJ3QyFwRZQ7OHpTrXir-pM9ZWFYI-Vxw0NgsMtGqqslOAcf5zgZX_9XTqStVsKO-KVdQzqmWpT-A7IAME0dzjTp2pSu8Z5OKmg"
+                alt="Djembe drum">
+            </div>
+            <div class="card-body">
+              <h3>Djembe</h3>
+              <p>A West African hand drum used for rhythms, celebrations and community gatherings.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="instrument">
+            <div class="card-image">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrCST2I36UpHjTxKb7lGyS7ZNijK3-FpUgDEaxxXKjO0tK4wwqdrrNEb9Rt7caA311RRiLLxM4tqiBPRZalR2LNqLgzik7tPHFh2W603Ts0foCXqfFVlVgaqTgnzNDpJnS-atPwWmMxDY48x-SiHVH1Ehdsj66XUGZkNg-P1ZiyBOM3PaviPJxz2OVfL6J020YMbi8bWkL5G7mL8CtBqoX2AdAFJyNr_cRUZIit7plTALl4"
+                alt="Kora harp">
+            </div>
+            <div class="card-body">
+              <h3>Kora</h3>
+              <p>A 21-string West African instrument made with a calabash resonator.</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="instrument">
+            <div class="card-image">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAxWVwwc704CVbiq7N_4cxnqlpBVRQQxRtnGbWmmkcTFCWd6niUQwlAfJkGsDhPMvw6aG9S4EC31m3XNqfTTVXOTAaOAVnEpyhEylxhfYxA-clXlZW9x5Tc9Pt-2hn74jkF-gADTMYsjGZJ4bDdZuKHFmIY2aTj1n5CX0q413saB5eLk3u0DXbkf7y7YLsk896K95kAn9kzDqBvyxiZv-sQaH0pIFbRJ8IrJVrM9Icfo-zc"
+                alt="Mbira instrument">
+            </div>
+            <div class="card-body">
+              <h3>Mbira</h3>
+              <p>A Zimbabwean thumb piano with metal keys that produce beautiful melodies.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+        <div>
+          <h3>HERITAGE VAULT</h3>
+          <p>
+            A digital cultural archive preserving African
+            stories, languages, music and traditions for
+            future generations.
+          </p>
+          <br>
+          <p><em>Preserving Yesterday. Celebrating Today. Inspiring Tomorrow.</em></p>
+        </div>
+
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="languages.html">Languages</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="vallery.html">Music & Dance</a></li>
+            <li><a href="cultural.html">Cultural Gallery</a></li>
+            <li><a href="about.html#contribute">Contribute</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Heritage Vault. Preserving our identity and culture.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- VIDEO PLAYER POPUP -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="video-box">
+      <button class="close-video" id="closeVideo" aria-label="Close video">×</button>
+      <iframe id="youtubeFrame" src="" title="Heritage Vault video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <script>
+    // VIDEO PLAYER
+    const videoModal = document.getElementById("videoModal");
+    const youtubeFrame = document.getElementById("youtubeFrame");
+    const closeVideo = document.getElementById("closeVideo");
+
+    document.querySelectorAll("[data-video]").forEach(button => {
+      button.addEventListener("click", () => {
+        const videoId = button.dataset.video;
+
+        youtubeFrame.src =
+          "https://www.youtube-nocookie.com/embed/" +
+          videoId + "?autoplay=1&rel=0";
+
+        videoModal.classList.add("show");
+      });
+    });
+
+    function stopVideo() {
+      videoModal.classList.remove("show");
+      youtubeFrame.src = "";
+    }
+
+    closeVideo.addEventListener("click", stopVideo);
+
+    videoModal.addEventListener("click", event => {
+      if (event.target === videoModal) {
+        stopVideo();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        stopVideo();
+      }
+    });
+
+    // SEARCH AND CATEGORY FILTERS
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#mediaGrid .card");
+    const noResults = document.getElementById("noResults");
+
+    let currentFilter = "all";
+
+    function filterCards() {
+      const searchText = searchInput.value.toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const text = card.textContent.toLowerCase();
+
+        const matchesSearch = text.includes(searchText);
+        const matchesFilter =
+          currentFilter === "all" || category === currentFilter;
+
+        if (matchesSearch && matchesFilter) {
+          card.style.display = "flex";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterCards);
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+
+        filterCards();
+      });
+    });
+  </script>
+
+</body>
+
+</html>
