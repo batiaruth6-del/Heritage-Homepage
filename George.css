@@ -1,0 +1,600 @@
+ * {
+     box-sizing: border-box;
+ }
+
+.hero {
+    min-height: 460px;
+    width: 100%;
+    background-color: #352219;
+
+    background-image: radial-gradient(
+        circle,
+        rgba(180, 139, 82, 0.18) 3px,
+        transparent 3px
+    );
+
+    background-size: 36px 36px;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.subtitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #b9684e;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.subtitle span {
+    width: 34px;
+    height: 3px;
+    background-color: #c18a45;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 76px;
+    font-weight: bold;
+    color: #f8f1e6;
+
+    max-width: 1000px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-family: Arial, sans-serif;
+    font-size: 27px;
+    color: #e2d8cd;
+
+    line-height: 1.6;
+    max-width: 1100px;
+}
+@media (max-width: 768px) {
+
+    .languages-intro {
+        padding: 45px 20px;
+    }
+
+    .languages-intro h2 {
+        font-size: 38px;
+    }
+
+    .languages-intro p {
+        font-size: 18px;
+    }
+
+    .section-label {
+        font-size: 14px;
+    }
+}
+
+body {
+    background-color: #f5f3ed;
+    font-family: Arial, sans-serif;
+    padding: 0;
+}
+.language-card-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+.Kiswahili {
+    background-color: #fffefa;
+    width: 320px;
+    padding: 35px;
+    
+    border: 1px solid #dedbd2;
+    border-top: 5px solid #a85d3d;
+
+    border-radius: 18px;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.Kiswahili h4 {
+    color: #858b77;
+    letter-spacing: 2px;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.Kiswahili h2 {
+    font-family: Georgia, serif;
+    color: #30251f;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.Kiswahili p {
+    color: #625b55;
+    font-size: 22px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.Kiswahili a {
+    color: #a85d3d;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.Kiswahili a:hover {
+    color: #713c28;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eee9d8;
+    font-family: Arial, sans-serif;
+    padding: 0;
+}
+
+.proverb-container {
+    width: 98%;
+    min-height: 528px;
+    margin: auto;
+    padding: 55px 4.5%;
+
+    background-color: #3b2419;
+
+    /* Dotted background */
+    background-image: radial-gradient(
+        #62432f 2px,
+        transparent 2px
+    );
+
+    background-size: 36px 36px;
+
+    border: 3px solid #6c4b2e;
+    border-radius: 0 0 25px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+.left {
+    flex: 1;
+}
+
+.heading {
+    color: #b65e46;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 18px;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.heading span {
+    width: 33px;
+    height: 3px;
+    background-color: #d9aa50;
+}
+
+.left h1 {
+    color: #f5eee8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 48px;
+    margin-bottom: 35px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #5b4129;
+    color: #d8a84f;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 19px;
+}
+.right {
+    width: 40%;
+    padding: 35px;
+    border-left: 4px solid #d5a344;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 0 12px 12px 0;
+}
+
+.right h2 {
+    color: #d9aa50;
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.right p {
+    color: #eee8e1;
+    font-size: 22px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+@media (max-width: 768px) {
+    .proverb-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 35px 25px;
+    }
+
+    .left h1 {
+        font-size: 34px;
+    }
+
+    .right {
+        width: 100%;
+    }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f6f3e9;
+    color: #33241e;
+    font-family: Arial, sans-serif;
+}
+.library-container {
+    width: 100%;
+    padding: 120px 4% 50px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 68px;
+}
+
+.header-content {
+    max-width: 1867px;
+}
+.tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #a65d49;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.gold-line {
+    display: inline-block;
+    width: 33px;
+    height: 3px;
+    background-color: #d4aa4e;
+}
+h1 {
+    font-family: Georgia, serif;
+    font-size: 62px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: 5px;
+}
+.description {
+    color: #62564f;
+    font-size: 25px;
+    line-height: 1.7;
+}
+.submit-btn {
+    background: transparent;
+    border: 3px solid #33241e;
+    border-radius: 10px;
+    padding: 26px 40px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #33241e;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.submit-btn:hover {
+    background-color: #33241e;
+    color: white;
+}
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+.card {
+    background-color: #fffefa;
+    border: 1px solid #e1ddd5;
+    border-left: 7px solid #d5aa4e;
+    border-radius: 18px;
+    padding: 45px 40px;
+    min-height: 370px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+.card h3 {
+    color: #a65d49;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+.card h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 27px;
+}
+.translation {
+    font-size: 23px;
+    font-weight: bold;
+    color: #211c19;
+    margin-bottom: 25px;
+}
+.meaning {
+    color: #62564f;
+    font-size: 21px;
+    line-height: 1.7;
+}
+@media screen and (max-width: 900px) {
+    .library-container {
+        padding: 50px 5%;
+    } 
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .card {
+        padding: 30px 25px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+
+    .translation {
+        font-size: 19px;
+    }
+
+    .meaning {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .language-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .language-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .Kiswahili {
+        width: 100%;
+    }
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #231f1c;
+}
+.site-footer {
+    background: #231f1c;
+    color: #d1cfcc;
+    border-top: 7px solid #d5aa4e;
+    padding: 108px 4.5% 22px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .85fr .9fr 1.05fr;
+    column-gap: 65px;
+    padding-bottom: 85px;
+}
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.brand-mark {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #d5aa4e;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d5aa4e;
+    font: 37px Georgia, serif;
+}
+
+.brand-name {
+    color: #f3eee5;
+    font: bold 27px Georgia, serif;
+    white-space: nowrap;
+    margin-bottom: 1px;
+}
+
+.brand-subtitle {
+    color: #d5aa4e;
+    font-size: 16px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+.brand-description {
+    max-width: 455px;
+    color: #d1cfcc;
+    font-size: 22px;
+    line-height: 1.65;
+    margin-bottom: 26px;
+}
+.brand-quote {
+    color: #d5aa4e;
+    font: bold italic 23px/1.65 Georgia, serif;
+}
+.footer-column h2 {
+    color: #d5aa4e;
+    font-size: 21px;
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+    margin-bottom: 28px;
+    white-space: nowrap;
+}
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 23px;
+}
+
+.footer-column a,
+.footer-column p {
+    color: #d1cfcc;
+    font-size: 22px;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    color: #d5aa4e;
+}
+.contact p {
+    margin-bottom: 20px;
+    white-space: nowrap;
+}
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.social-links a,
+.social-links span {
+    min-width: 58px;
+    height: 52px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #514b45;
+    border-radius: 10px;
+    color: #e4e0db;
+    font-size: 17px;
+    font-weight: bold;
+}
+.footer-bottom {
+    border-top: 1px solid #49433e;
+    padding-top: 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #aaa7a2;
+    font-size: 20px;
+    line-height: 1.5;
+}
+@media(max-width:1100px) {
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 55px 40px;
+    }
+
+    .contact p {
+        white-space: normal;
+    }
+}
+@media(max-width:650px) {
+
+    .site-footer {
+        padding: 55px 6% 25px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding-bottom: 45px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .brand-subtitle {
+        font-size: 12px;
+    }
+
+    .brand-description,
+    .footer-column a,
+    .footer-column p {
+        font-size: 18px;
+    }
+
+    .footer-column h2 {
+        font-size: 18px;
+    }
+
+    .brand-quote {
+        font-size: 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 16px;
+        padding-top: 25px;
+    }
+}
